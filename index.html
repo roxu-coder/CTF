@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d0a">
+  <meta name="description" content="VULN-LAB — browser-only interactive web security CTF simulator.">
+  <title>VULN-LAB // Web Exploitation CTF</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VULN-LAB home"><span class="brand-mark">[V]</span><span>VULN-LAB</span><small>WEB EXPLOITATION RANGE</small></a>
+    <div class="top-meta"><span class="live-dot"></span> SIMULATION ONLINE <span class="divider">|</span> CLIENT-SIDE ONLY</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">AUTHORIZED TRAINING ENVIRONMENT // 2026</div>
+      <h1>BREAK THE <span>FAKE.</span><br>LEARN THE REAL.</h1>
+      <p>Sepuluh misi web security interaktif. Analisis petunjuk, uji payload simulasi, temukan flag, dan tingkatkan skill-mu.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="startBtn">▶ MULAI LATIHAN</button>
+        <button class="btn btn-ghost" id="resetBtn">↻ RESET PROGRESS</button>
+      </div>
+      <div class="stats">
+        <div><strong id="solvedCount">0</strong><span>MISSIONS CLEARED</span></div>
+        <div><strong id="scoreCount">0</strong><span>TOTAL POINTS</span></div>
+        <div><strong>10</strong><span>AVAILABLE MISSIONS</span></div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar panel">
+        <div class="panel-heading"><span>ROOT@VULN-LAB</span><span class="status">● READY</span></div>
+        <div class="side-intro">MISSION SELECT</div>
+        <nav id="missionNav" class="mission-nav" aria-label="Daftar misi"></nav>
+        <div class="side-note"><span class="prompt">$</span> pilih misi untuk memulai_</div>
+      </aside>
+
+      <section class="workspace">
+        <section class="panel challenge-panel" id="challengePanel">
+          <div class="panel-heading"><span id="challengeCode">MISSION // 00</span><span class="difficulty" id="challengeDifficulty">STANDBY</span></div>
+          <div class="challenge-content">
+            <div class="challenge-kicker" id="challengeCategory">AWAITING INPUT</div>
+            <h2 id="challengeTitle">Pilih misi dari daftar</h2>
+            <p id="challengeDescription" class="challenge-description">Setiap misi berjalan sebagai simulasi lokal di browser. Tidak ada server rentan atau target eksternal.</p>
+            <div class="objective"><span>OBJECTIVE</span><p id="challengeObjective">Pilih salah satu misi untuk melihat objektif.</p></div>
+            <div class="terminal-window">
+              <div class="terminal-bar"><span></span><span></span><span></span><b>vulnlab://mission-terminal</b></div>
+              <div class="terminal-output" id="terminalOutput" aria-live="polite"><p class="muted">VULN-LAB terminal v1.0</p><p>Ketik <code>help</code> untuk melihat perintah.</p></div>
+              <form id="commandForm" class="command-line" autocomplete="off">
+                <label for="commandInput"><span>player@vuln-lab</span>:<b>~</b>$</label>
+                <input id="commandInput" type="text" spellcheck="false" placeholder="ketik perintah..." aria-label="Perintah terminal">
+                <button type="submit">RUN</button>
+              </form>
+            </div>
+            <div class="hint-row">
+              <button class="text-btn" id="hintBtn">[?] TAMPILKAN HINT</button>
+              <button class="text-btn" id="solutionBtn">[i] PANDUAN</button>
+              <span id="missionStatus" class="mission-status">● NOT STARTED</span>
+            </div>
+            <div id="hintBox" class="info-box hidden"></div>
+            <div id="solutionBox" class="info-box hidden"></div>
+            <div class="flag-submit">
+              <label for="flagInput">FLAG SUBMISSION</label>
+              <div class="flag-form">
+                <input id="flagInput" type="text" placeholder="FLAG{...}" spellcheck="false" autocomplete="off">
+                <button class="btn btn-primary" id="submitFlag">SUBMIT FLAG</button>
+              </div>
+              <small>Flag untuk tiap misi ditampilkan melalui penyelesaian simulasi.</small>
+              <div id="flagFeedback" role="status"></div>
+            </div>
+          </div>
+        </section>
+        <section class="panel log-panel">
+          <div class="panel-heading"><span>SESSION LOG</span><button id="clearLog" class="tiny-btn">CLEAR</button></div>
+          <div id="sessionLog" class="session-log"><p><time>BOOT</time> VULN-LAB client initialized.</p><p><time>INFO</time> Semua aktivitas dibatasi pada simulasi lokal.</p></div>
+        </section>
+      </section>
+    </div>
+    <footer><span>VULN-LAB // EDUCATIONAL CTF</span><span>NO BACKEND · NO DOCKER · NO EXTERNAL TARGETS</span></footer>
+  </main>
+  <script src="challenges/level-01.js"></script>
+  <script src="challenges/level-02.js"></script>
+  <script src="challenges/level-03.js"></script>
+  <script src="challenges/level-04.js"></script>
+  <script src="challenges/level-05.js"></script>
+  <script src="challenges/level-06.js"></script>
+  <script src="challenges/level-07.js"></script>
+  <script src="challenges/level-08.js"></script>
+  <script src="challenges/level-09.js"></script>
+  <script src="challenges/level-10.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
